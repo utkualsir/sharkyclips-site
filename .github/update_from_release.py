@@ -7,6 +7,10 @@ site still offers an older version, checks it with check_release.py and leaves t
 workflow. It needs no token of the app repo: release assets of a public repo are public.
 
     python .github/update_from_release.py          exit 0 = updated or already current, 1 = problem
+    python .github/update_from_release.py --watch 25
+        1.2.101: waits up to 25 minutes for a release whose website the live site doesn't offer yet
+        (exit 0 at once when there is one, also 0 when the time is up): the workflow then starts its next
+        run, so the site no longer depends on GitHub's unreliable hourly cron.
 """
 
 from __future__ import annotations
@@ -90,5 +94,50 @@ def main() -> int:
     return 0
 
 
+LIVE = "https://utkualsir.github.io/sharkyclips-site/release.json"
+
+
+def live_version() -> str | None:
+    try:
+        import time
+
+        return json.loads(check_release._get(f"{LIVE}?watch={int(time.time())}")).get("version")
+    except (OSError, ValueError):
+        return None
+
+
+def new_release_waiting() -> str | None:
+    """The newest release's version when its website zip is attached and the live site offers another one."""
+    rel = json.loads(check_release._get(f"https://api.github.com/repos/{APP_REPO}/releases/latest", api=True))
+    version = rel["tag_name"].lstrip("v")
+    if not any(a["name"] == f"website-{version}.zip" for a in rel.get("assets", [])):
+        return None
+    return version if live_version() != version else None
+
+
+def watch(minutes: float, every: float = 120.0, sleep=None, clock=None) -> str | None:
+    import time
+
+    sleep = sleep or time.sleep
+    clock = clock or time.monotonic
+    end = clock() + minutes * 60
+    while True:
+        try:
+            v = new_release_waiting()
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"watch: could not ask GitHub ({exc}); trying again")
+            v = None
+        if v:
+            print(f"watch: release {v} is not live yet: starting the next run now")
+            return v
+        if clock() + every > end:
+            print("watch: no new release; handing over to the next run")
+            return None
+        sleep(every)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--watch":
+        watch(float(sys.argv[2]))
+        sys.exit(0)
     sys.exit(main())
