@@ -14,7 +14,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=1.2.102">
+<link rel="stylesheet" href="../site.css?v=1.2.103">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SharkyClips">
 <meta property="og:title" content="プライバシーポリシー：SharkyClips">
@@ -52,7 +52,7 @@
 </header>
 <main id="main">
 <div class="wrap narrow doc"><div class="page-head" style="padding-bottom:0"><h1>プライバシーポリシー</h1></div><div class="callout"><h2 style="margin-top:0;font-size:20px">要点</h2><ul><li>SharkyClips はあなたのコンピューターで動きます。サーバー、アカウント、追跡はありません。</li><li>動画、文字起こし、クリップ、YouTube のデータはあなたのコンピューターに残ります。SharkyClips の開発者がそれを受け取ることはありません。</li><li>アプリがインターネットに接続するのは、あなたが始めたことのためだけです：ダウンロード、アップデート、YouTube・TikTok・Instagram への共有。</li><li>YouTube は任意です。設定で接続を解除するか、Google アカウントでアクセスを削除できます。</li></ul><p class="small muted">以下の全文は英語で、英語の文章が正式なものです。</p></div><div lang="en"><h2 style="font-size:30px">Privacy policy</h2>
-  <p class="meta">Effective 10 November 2026<span class="sep" aria-hidden="true"></span>Last updated 27 November 2026</p>
+  <p class="meta">Effective 10 November 2026<span class="sep" aria-hidden="true"></span>Last updated 10 December 2026</p>
 
   <p class="callout"><b>Short version:</b> SharkyClips runs on your computer. It has no server, no
     account and no telemetry. Your videos, transcripts, clips and YouTube data stay on your
@@ -111,22 +111,16 @@
       bot token is stored encrypted on your computer.</li>
     <li>OBS on your own computer (its local WebSocket server), if it is turned on, to read the
       recording time of a marker.</li>
-    <li>TikTok and Instagram: by default the app opens their upload page in a SharkyClips profile
-      of your own browser, where you log in yourself. If you added the <b>SharkyClips Helper</b>
-      browser extension, it fills in the video and the caption on that page and stops; you check the
-      post and click Post yourself. The extension only runs on tiktok.com and instagram.com pages and
-      only talks to the SharkyClips app on your own computer (<code>127.0.0.1</code>); it sends
-      nothing to us or to anyone else. Without the extension the app copies the caption to your
-      clipboard and you post by hand. Automatic posting to Instagram is switched off. If you set up
-      automatic TikTok posting with your own developer app, the app sends the clip and its caption
-      directly to the TikTok Content Posting API and reads back the post's status and link. TikTok
-      and Meta process this under their own privacy policies. The access tokens (and your TikTok
-      app's key) are stored encrypted on your computer; "Disconnect" deletes them.
-      With TikTok the app uses <code>user.info.basic</code> (your open id, display name and avatar,
-      to show which account a clip goes to), <code>video.publish</code> (to post the clip you set up,
-      with the privacy and interaction settings you choose on TikTok's post screen) and
-      <code>video.list</code> (views and likes of your own posts, shown next to each clip). Post
-      ids, links and these numbers are stored in each project's <code>platform_uploads.json</code>.</li>
+    <li>TikTok and Instagram: until you connect an account, the app opens their upload page in a
+      SharkyClips profile of your own browser, where you log in yourself. If you added the
+      <b>SharkyClips Helper</b> browser extension, it fills in the video and the caption on that page
+      and stops; you check the post and click Post yourself. The extension only runs on tiktok.com and
+      instagram.com pages and only talks to the SharkyClips app on your own computer
+      (<code>127.0.0.1</code>); it sends nothing to us or to anyone else. Without the extension the app
+      copies the caption to your clipboard and you post by hand. If you connect your TikTok or
+      Instagram account in Settings → Accounts, the app posts the clips you share through the
+      platform's official API, directly from your computer: see <a href="#tiktok">TikTok data</a>
+      and <a href="#instagram">Instagram data</a> below.</li>
   </ul>
   <p>"Send feedback" (in Settings and in error messages) opens a GitHub page in your browser with
     the app version and your system (for example "Windows 11") filled in. Nothing is sent until you
@@ -212,29 +206,83 @@
       yourself at any time.</li>
   </ul>
 
-  <h2>5. LAN mode</h2>
+  <h2 id="tiktok">5. TikTok data</h2>
+  <p>Connecting TikTok is optional. When you press <b>Connect</b>, TikTok's own page asks you to allow
+    SharkyClips; you can say no. SharkyClips uses the official <b>TikTok Login Kit</b> and the
+    <b>Content Posting API</b> (Direct Post). TikTok processes your data under the
+    <a href="https://www.tiktok.com/legal/privacy-policy">TikTok Privacy Policy</a>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Permission</th><th>Data</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><code>user.info.basic</code></td><td>Your open id, display name and avatar</td><td>Showing which account a clip goes to</td></tr>
+      <tr><td><code>video.publish</code></td><td>The clip and caption you share, the privacy and interaction settings you choose, the post's status and id</td><td>Posting the clips you share, and telling you when a post is live or why it failed</td></tr>
+      <tr><td><code>video.list</code></td><td>Views and likes of your own posts</td><td>Showing how your clips are doing, next to each clip</td></tr>
+    </tbody>
+  </table></div>
+  <p>The app only posts a clip after you press Share. It never reads other people's videos, your
+    messages, followers or watch history.</p>
+
+  <h2 id="instagram">6. Instagram data</h2>
+  <p>Connecting Instagram is optional and needs an Instagram professional (Business or Creator)
+    account. When you press <b>Connect</b>, Instagram's own page asks you to allow SharkyClips; you can
+    say no. SharkyClips uses the official <b>Instagram API with Instagram Login</b> (content
+    publishing). Meta processes your data under the
+    <a href="https://privacycenter.instagram.com/policy">Instagram Privacy Policy</a>. After you
+    allow access, Instagram sends your browser to a small page on this website
+    (<code>/connect/instagram.html</code>), which only passes the one-time sign-in code on to the
+    SharkyClips app on your own computer (<code>127.0.0.1</code>). The page runs in your browser,
+    stores nothing and sends nothing to us.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Permission</th><th>Data</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><code>instagram_business_basic</code></td><td>Your account id, username, account type and profile picture</td><td>Showing which account a clip goes to</td></tr>
+      <tr><td><code>instagram_business_content_publish</code></td><td>The clip and caption you share, the post's status, id and link</td><td>Posting the clips you share as Reels</td></tr>
+      <tr><td><code>instagram_business_manage_insights</code></td><td>Views and likes of the Reels posted with SharkyClips</td><td>Showing how your clips are doing, next to each clip</td></tr>
+    </tbody>
+  </table></div>
+  <p>The app only posts a clip after you press Share. It never reads your messages, comments,
+    followers or other people's posts.</p>
+
+  <h3>TikTok and Instagram: where it is stored, how long, and how to delete it</h3>
+  <ul>
+    <li>Only on your computer: the access tokens in <code>~/.sharkyclips/platforms/</code>
+      (encrypted with Windows DPAPI or the macOS Keychain), post ids, links and numbers in each
+      project's <code>platform_uploads.json</code>. The app talks directly to TikTok's and Meta's
+      servers; there is no SharkyClips server in between, and the developers never receive your data.</li>
+    <li>The sign-in is renewed in the background while you stay connected. Numbers are refreshed every
+      few hours and deleted after 30 days without a refresh.</li>
+    <li><b>Disconnect</b> (Settings → Accounts) ends the access at the platform where it
+      allows that, and deletes the tokens and the numbers from your computer at once. You can also
+      remove SharkyClips in TikTok (Settings and privacy → Security → Manage app permissions) or in
+      Instagram (Settings → Website permissions → Apps and websites).</li>
+    <li>We do not receive, sell, rent or share TikTok or Instagram data. It is not used for
+      advertising and not transferred to anyone.</li>
+  </ul>
+
+  <h2>7. LAN mode</h2>
   <p>If you start the app in LAN mode, devices on your local network can open its interface. Set an
     access PIN or password in Settings so only you can. The PIN is stored only as a salted hash on
     your computer.</p>
 
-  <h2>6. This website</h2>
+  <h2>8. This website</h2>
   <p>This site is static and hosted on GitHub Pages. It sets no cookies and has no analytics.
     It remembers your theme and language choice in your browser's local storage; that never leaves
     your browser.
     GitHub may log your IP address when you visit (see the
     <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub
     Privacy Statement</a>). The fonts are served from this site itself; nothing is loaded from
-    other servers.</p>
+    other servers. The page <code>/connect/instagram.html</code> only forwards an Instagram sign-in
+    code to the app on your own computer, as described above.</p>
 
-  <h2>7. Children</h2>
-  <p>SharkyClips is not directed at children under 13. Uploading to YouTube requires a YouTube
-    account, which has its own age requirements.</p>
+  <h2>9. Children</h2>
+  <p>SharkyClips is not directed at children under 13. Uploading to YouTube, TikTok or Instagram
+    requires an account there, which has its own age requirements.</p>
 
-  <h2>8. Changes</h2>
+  <h2>10. Changes</h2>
   <p>If this policy changes, the new version is published on this page with a new effective date,
     and the change is listed in the app's changelog.</p>
 
-  <h2>9. Contact</h2>
+  <h2>11. Contact</h2>
   <p>Questions about this policy: open an issue on
     <a href="https://github.com/utkualsir/sharkyclips-site/issues">GitHub</a>. For anything private,
     use the <a href="https://github.com/utkualsir/sharkyclips-site/security/advisories/new">private
@@ -243,7 +291,7 @@
 </main>
 <footer>
   <div class="wrap">
-    <span>SharkyClips 1.2.102<span class="sep" aria-hidden="true"></span>無料・オープンソース（MIT）</span>
+    <span>SharkyClips 1.2.103<span class="sep" aria-hidden="true"></span>無料・オープンソース（MIT）</span>
     <nav aria-label="フッター">
       <a href="../ja/privacy.html">プライバシー</a>
       <a href="../ja/terms.html">利用規約</a>
