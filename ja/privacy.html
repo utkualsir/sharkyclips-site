@@ -14,7 +14,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=1.2.105">
+<link rel="stylesheet" href="../site.css?v=1.2.106">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SharkyClips">
 <meta property="og:title" content="プライバシーポリシー：SharkyClips">
@@ -52,7 +52,7 @@
 </header>
 <main id="main">
 <div class="wrap narrow doc"><div class="page-head" style="padding-bottom:0"><h1>プライバシーポリシー</h1></div><div class="callout"><h2 style="margin-top:0;font-size:20px">要点</h2><ul><li>SharkyClips はあなたのコンピューターで動きます。サーバー、アカウント、追跡はありません。</li><li>動画、文字起こし、クリップ、YouTube のデータはあなたのコンピューターに残ります。SharkyClips の開発者がそれを受け取ることはありません。</li><li>アプリがインターネットに接続するのは、あなたが始めたことのためだけです：ダウンロード、アップデート、YouTube・TikTok・Instagram への共有。</li><li>YouTube は任意です。設定で接続を解除するか、Google アカウントでアクセスを削除できます。</li><li>あなたが<b>共有</b>を押すか、自分で<b>自動パイロット</b>をオンにするまで、何も共有されません。自動パイロットは最初はオフで、YouTube にだけ共有します。</li></ul><p class="small muted">以下の全文は英語で、英語の文章が正式なものです。</p></div><h2>チャンネルのスタイル：YouTube チャンネルから読み取るもの</h2><ul><li><b>何を：</b>あなた自身のチャンネルにある動画（SharkyClips 以外でアップロードしたものも含む）のタイトル、説明、タグ、再生数、長さ、カテゴリ、公開日、公開範囲と、チャンネルの名前、ID、動画の数です。コメント、登録者、視聴履歴、他の人のチャンネルは読み取らず、何も変更しません。</li><li><b>なぜ：</b>あなたの書き方を学び、SharkyClips が提案するタイトル、説明、タグをあなたらしくするためです。ほかの目的には使いません。</li><li><b>いつ：</b>スタジオ → ブランドキット → チャンネルのスタイルで、あなたが自分で分析を始めた後だけです。その後は YouTube が接続されている間、週に 1 回更新されます。</li><li><b>権限：</b><code>youtube</code>。SharkyClips が Google に求める権限はこれだけです。</li><li><b>保存場所：</b>あなたのコンピューターの SharkyClips 設定フォルダーだけです。私たちが受け取ることはありません。</li><li><b>いつ削除されるか：</b>YouTube の接続を解除するとすぐに削除されます。Google がログインを終了し、再接続しない場合は 7 日後に、30 日間更新されなかった場合も自動で削除されます。そこから作られたもの（分析、まとめ、例のタイトル）も一緒に削除されます。残るのは、あなたが自分で入力したメモとルールだけです。</li></ul><div lang="en"><h2 style="font-size:30px">Privacy policy</h2>
-  <p class="meta">Effective 10 November 2026<span class="sep" aria-hidden="true"></span>Last updated 11 December 2026</p>
+  <p class="meta">Effective 10 November 2026<span class="sep" aria-hidden="true"></span>Last updated 12 December 2026</p>
 
   <p class="callout"><b>Short version:</b> SharkyClips runs on your computer. It has no server, no
     account and no telemetry. Your videos, transcripts, clips and YouTube data stay on your
@@ -246,13 +246,13 @@
     <thead><tr><th>Permission</th><th>Data</th><th>Used for</th></tr></thead>
     <tbody>
       <tr><td><code>user.info.basic</code></td><td>Your open id, display name and profile picture</td><td>Showing which account is connected (in Settings) and which account a clip goes to (before you share)</td></tr>
+      <tr><td><code>video.upload</code></td><td>The processing status of the clip you share</td><td>Checking, after you press Share, that your clip was uploaded and is live, or why it failed. TikTok describes this permission as sharing drafts; SharkyClips doesn't put drafts into your TikTok account</td></tr>
       <tr><td><code>video.publish</code></td><td>Your username, display name and picture, and the posting options TikTok allows for your account; the clip and caption you share, the privacy, interaction and disclosure settings you choose; the post's status and id</td><td>Showing TikTok's posting questions before you share, posting the clips you share, and telling you when a post is live or why it failed</td></tr>
-      <tr><td><code>video.list</code></td><td>The list of your own recent public posts: id, title, date, link, views and likes. Only the entries of clips posted with SharkyClips are kept; the rest is dropped at once</td><td>Showing how your clips are doing, next to each clip</td></tr>
     </tbody>
   </table></div>
   <p>Nothing is posted to TikTok until you press Share. Autopilot (off until you turn it on yourself)
-    shares to YouTube only, never to TikTok. The app never reads other people's videos, your messages,
-    followers or watch history.</p>
+    shares to YouTube only, never to TikTok. The app doesn't read the list of your TikTok videos or their views and likes. It
+    never reads other people's videos, your messages, followers or watch history.</p>
 
   <h2 id="instagram">6. Instagram data</h2>
   <p>Connecting Instagram is optional and needs an Instagram professional (Business or Creator)
@@ -282,8 +282,9 @@
       (encrypted the same way as the YouTube token), your profile picture next to it, post ids, links and numbers in each
       project's <code>platform_uploads.json</code>. The app talks directly to TikTok's and Meta's
       servers; there is no SharkyClips server in between, and the developers never receive your data.</li>
-    <li>The sign-in is renewed in the background while you stay connected. Numbers are refreshed every
-      few hours and deleted after 30 days without a refresh.</li>
+    <li>The sign-in is renewed in the background while you stay connected. Numbers read from
+      Instagram are refreshed every few hours and deleted after 30 days without a refresh. SharkyClips
+      reads no numbers from TikTok; any that an older version read are deleted after 30 days too.</li>
     <li><b>Disconnect</b> (Settings → Accounts) ends the access at the platform where it
       allows that, and deletes the tokens, your profile picture and the numbers from your computer at once. You can also
       remove SharkyClips in TikTok (Settings and privacy → Security → Manage app permissions) or in
@@ -324,7 +325,7 @@
 </main>
 <footer>
   <div class="wrap">
-    <span>SharkyClips 1.2.105<span class="sep" aria-hidden="true"></span>無料・オープンソース（MIT）</span>
+    <span>SharkyClips 1.2.106<span class="sep" aria-hidden="true"></span>無料・オープンソース（MIT）</span>
     <nav aria-label="フッター">
       <a href="../ja/privacy.html">プライバシー</a>
       <a href="../ja/terms.html">利用規約</a>
