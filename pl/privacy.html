@@ -14,7 +14,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=1.2.115">
+<link rel="stylesheet" href="../site.css?v=1.2.116">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SharkyClips">
 <meta property="og:title" content="Polityka prywatności: SharkyClips">
@@ -276,7 +276,21 @@
     yourself) shares to YouTube only, never to Instagram. The app never reads your messages, comments,
     followers or other people's posts.</p>
 
-  <h3>TikTok and Instagram: where it is stored, how long, and how to delete it</h3>
+  <h3 id="facebook">Facebook Pages</h3>
+  <p>Connecting Facebook is optional too and uses the same Meta sign-in. Meta lets apps post to <b>Pages</b> only, never
+    to your private profile. If you don't share a Page with SharkyClips, nothing is posted to Facebook by the app: it
+    copies the text and opens Facebook's own upload page, and you post the clip yourself.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Permission</th><th>Data</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><code>pages_show_list</code></td><td>The Pages you picked in Meta's sign-in: name, id, picture</td><td>Showing which Page is connected</td></tr>
+      <tr><td><code>pages_read_engagement</code></td><td>The state and link of the videos posted with SharkyClips; and, only when a post ended with an unclear error, the text, time and link of your Page's latest videos</td><td>Showing the link; checking that a clip is not posted twice (the latest videos are only compared, not kept)</td></tr>
+      <tr><td><code>pages_manage_posts</code></td><td>The clip and text you share</td><td>Posting the clips you share to your Page</td></tr>
+    </tbody>
+  </table></div>
+  <p>Nothing is posted to your Page until you press Share.</p>
+
+  <h3>TikTok, Instagram and Facebook: where it is stored, how long, and how to delete it</h3>
   <ul>
     <li>Only on your computer: the access tokens in <code>~/.sharkyclips/platforms/</code>
       (encrypted the same way as the YouTube token), your profile picture next to it, post ids, links and numbers in each
@@ -289,7 +303,7 @@
       allows that, and deletes the tokens, your profile picture and the numbers from your computer at once. You can also
       remove SharkyClips in TikTok (Settings and privacy → Security → Manage app permissions) or in
       Instagram (Settings → Website permissions → Apps and websites) or in your Meta business portfolio's settings.</li>
-    <li>We do not receive, sell, rent or share TikTok or Instagram data. It is not used for
+    <li>We do not receive, sell, rent or share TikTok, Instagram or Facebook data. It is not used for
       advertising and not transferred to anyone.</li>
   </ul>
 
@@ -325,7 +339,7 @@
 </main>
 <footer>
   <div class="wrap">
-    <span>SharkyClips 1.2.115<span class="sep" aria-hidden="true"></span>Darmowy i open source (MIT)</span>
+    <span>SharkyClips 1.2.116<span class="sep" aria-hidden="true"></span>Darmowy i open source (MIT)</span>
     <nav aria-label="Stopka">
       <a href="../pl/privacy.html">Prywatność</a>
       <a href="../pl/terms.html">Warunki</a>
