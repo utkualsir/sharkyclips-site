@@ -14,7 +14,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=1.2.130">
+<link rel="stylesheet" href="../site.css?v=1.2.131">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SharkyClips">
 <meta property="og:title" content="Politique de confidentialité : SharkyClips">
@@ -52,7 +52,7 @@
 </header>
 <main id="main">
 <div class="wrap narrow doc"><div class="page-head" style="padding-bottom:0"><h1>Politique de confidentialité</h1></div><div class="callout"><h2 style="margin-top:0;font-size:20px">En bref</h2><ul><li>SharkyClips tourne sur votre ordinateur. Pas de serveur, pas de compte, pas de pistage.</li><li>Vos vidéos, transcriptions, clips et données YouTube restent sur votre ordinateur. Ceux qui font SharkyClips n'en reçoivent jamais rien.</li><li>L'app ne se connecte que pour ce que vous lancez : téléchargements, mises à jour et partage sur YouTube, TikTok ou Instagram.</li><li>YouTube est facultatif. Déconnectez-le dans les Paramètres, ou retirez l'accès dans votre compte Google.</li><li>Rien n'est partagé tant que vous n'avez pas cliqué sur <b>Partager</b> ou activé vous-même <b>Autopilot</b>. Autopilot est désactivé par défaut et ne partage que sur YouTube.</li></ul><p class="small muted">Le texte complet ci-dessous est en anglais, et c'est le texte anglais qui fait foi.</p></div><h2>Style du canal : ce qui est lu sur votre chaîne YouTube</h2><ul><li><b>Quoi :</b> les titres, descriptions, tags, nombres de vues, durées, catégories, dates de publication et la visibilité des vidéos de votre propre chaîne (y compris celles que vous n'avez pas mises en ligne avec SharkyClips), ainsi que le nom, l'identifiant et le nombre de vidéos de la chaîne. Vos commentaires, vos abonnés, votre historique et les chaînes d'autres personnes ne sont pas lus, et rien n'est modifié.</li><li><b>Pourquoi :</b> pour apprendre votre façon d'écrire, afin que les titres, descriptions et tags proposés par SharkyClips vous ressemblent. Pour rien d'autre.</li><li><b>Quand :</b> seulement après que vous avez lancé l'analyse dans Studio → Kit de marque → Style du canal. Ensuite, elle est mise à jour une fois par semaine tant que YouTube est connecté.</li><li><b>Autorisation :</b> <code>youtube</code>, la seule autorisation que SharkyClips demande à Google.</li><li><b>Où c'est stocké :</b> uniquement sur votre ordinateur, dans le dossier des paramètres de SharkyClips. Nous ne le recevons jamais.</li><li><b>Quand c'est supprimé :</b> aussitôt que vous déconnectez YouTube ; 7 jours après que Google a mis fin à la connexion si vous ne vous reconnectez pas ; et dès que 30 jours passent sans mise à jour. Tout ce qui en a été tiré (l'analyse, le résumé et les titres d'exemple) est supprimé aussi. Seules restent les notes et les règles que vous avez écrites vous-même.</li></ul><h2>Votre propre clé Zernio ou Upload-Post (facultatif)</h2><p>Si vous le souhaitez, SharkyClips publie sur Instagram et TikTok par Zernio, et sur une Page Facebook par Upload-Post. C'est désactivé tant que vous n'avez pas ouvert un compte là-bas et collé votre propre clé dans Réglages → Comptes.</p><ul><li><b>Ce qui est envoyé :</b> seulement quand vous y partagez : la vidéo, son image de couverture, le texte avec ses hashtags, vos choix pour cette publication et le compte de destination.</li><li><b>Ce qui est lu :</b> les comptes que vous y avez connectés, le nombre de publications gratuites restantes et si votre publication est en ligne.</li><li><b>Vos données YouTube ne passent jamais par là.</b></li><li><b>La clé</b> reste chiffrée sur votre ordinateur et n'est envoyée qu'à son propre service.</li><li><b>Comment l'arrêter :</b> cliquez sur Déconnecter sur la carte dans Réglages → Comptes. La clé est effacée aussitôt de votre ordinateur.</li><li><b>Leurs politiques de confidentialité :</b> <a href="https://zernio.com/privacy-policy">Zernio</a>, <a href="https://www.upload-post.com/data-and-privacy-policy/">Upload-Post</a></li></ul><div lang="en"><h2 style="font-size:30px">Privacy policy</h2>
-  <p class="meta">Effective 10 November 2026<span class="sep" aria-hidden="true"></span>Last updated 20 December 2026</p>
+  <p class="meta">Effective 10 November 2026<span class="sep" aria-hidden="true"></span>Last updated 25 December 2026</p>
 
   <p class="callout"><b>Short version:</b> SharkyClips runs on your computer. It has no server, no
     account and no telemetry. Your videos, transcripts, clips and YouTube data stay on your
@@ -242,17 +242,17 @@
   <h2 id="tiktok">5. TikTok data</h2>
   <p>Connecting TikTok is optional. When you press <b>Connect</b>, TikTok's own page asks you to allow
     SharkyClips; you can say no. SharkyClips uses the official <b>TikTok Login Kit</b> and the
-    <b>Content Posting API</b> (Direct Post). TikTok processes your data under the
+    <b>Content Posting API</b> (Direct Post, and drafts if you choose them). TikTok processes your data under the
     <a href="https://www.tiktok.com/legal/privacy-policy">TikTok Privacy Policy</a>.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Permission</th><th>Data</th><th>Used for</th></tr></thead>
     <tbody>
       <tr><td><code>user.info.basic</code></td><td>Your open id, display name and profile picture</td><td>Showing which account is connected (in Settings) and which account a clip goes to (before you share)</td></tr>
-      <tr><td><code>video.upload</code></td><td>The processing status of the clip you share</td><td>TikTok adds this permission automatically to every app that uses the Content Posting API, and describes it as sharing drafts. SharkyClips doesn't upload drafts or send anything to your TikTok inbox: clips are shared as direct posts with <code>video.publish</code>. TikTok's check whether a shared clip is live, or why it failed, accepts this permission too</td></tr>
+      <tr><td><code>video.upload</code></td><td>The clip you send as a draft; the draft's status and id</td><td>Only when you tick <b>Send to TikTok as a draft</b> (off until you tick it) and press Share: the video goes to your TikTok inbox, and you finish and post it in TikTok yourself. The app then asks TikTok for up to three days whether you posted the draft, so it can show it as shared. Without the tick, clips are shared as direct posts with <code>video.publish</code></td></tr>
       <tr><td><code>video.publish</code></td><td>Your username, display name and picture, and the posting options TikTok allows for your account; the clip and caption you share, the privacy, interaction and disclosure settings you choose; the post's status and id</td><td>Showing TikTok's posting questions before you share, posting the clips you share, and telling you when a post is live or why it failed</td></tr>
     </tbody>
   </table></div>
-  <p>Nothing is posted to TikTok until you press Share. Autopilot (off until you turn it on yourself)
+  <p>Nothing is sent to TikTok until you press Share. Autopilot (off until you turn it on yourself)
     shares to YouTube only, never to TikTok. The app doesn't read the list of your TikTok videos or their views and likes. It
     never reads other people's videos, your messages, followers or watch history.</p>
 
@@ -368,7 +368,7 @@
 </main>
 <footer>
   <div class="wrap">
-    <span>SharkyClips 1.2.130<span class="sep" aria-hidden="true"></span>Gratuit et open source (MIT)</span>
+    <span>SharkyClips 1.2.131<span class="sep" aria-hidden="true"></span>Gratuit et open source (MIT)</span>
     <nav aria-label="Pied de page">
       <a href="../fr/privacy.html">Confidentialité</a>
       <a href="../fr/terms.html">Conditions</a>
